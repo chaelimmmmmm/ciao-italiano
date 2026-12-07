@@ -1,0 +1,15 @@
+{
+  "name": "Ciao! 여행 이탈리아어",
+  "short_name": "Ciao!",
+  "description": "이탈리아 여행에서 쓰는 기초 회화를 레슨으로 배우는 앱",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2f9e44",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
