@@ -149,6 +149,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .opt.good{border-color:var(--green);background:var(--okbg);color:var(--ok)}
 .opt.bad{border-color:#e03131;background:var(--badbg);color:var(--bad)}
 .opt:disabled{cursor:default}
+.opr{display:block;margin-top:2px;font:600 14px/1.3 var(--tx);opacity:.75}
+.qphr .opr{font-size:16px}
+.bub .opr{font-size:15px}
 .sit{margin:0 0 18px;padding:14px 16px;border-radius:14px;background:var(--soft);font-size:16px}
 .scn{display:flex;gap:12px;align-items:flex-end;margin:0 0 22px}
 .ava{width:84px;height:84px;flex:none}
@@ -290,24 +293,24 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 <script>
 {
 const U=[
-{id:"u1",name:"인사",it:"Saluti",sub:"처음 만나고 헤어질 때",c:"#2b8a3e",d:"#1f6b2f",f:"#fff",
+{id:"u1",name:"인사",it:"Saluti",ip:"살루티",sub:"처음 만나고 헤어질 때",c:"#2b8a3e",d:"#1f6b2f",f:"#fff",
 icon:'<path d="M9 8h30a5 5 0 0 1 5 5v15a5 5 0 0 1-5 5H22l-9 8v-8H9a5 5 0 0 1-5-5V13a5 5 0 0 1 5-5z"/><text x="24" y="25.5" text-anchor="middle" font-size="11.5" font-weight="900" font-family="Nunito,sans-serif" style="fill:var(--c)">ciao</text>',
 lt:["만나고 헤어질 때","고마워요 · 부탁해요","네 · 아니요 · 소개"],
 les:[[0,1,2,3],[4,5,6,7,8],[9,10,11,12]],
 ph:[
-["Ciao","차오","안녕 (친한 사이)","만날 때도 헤어질 때도 써요. 처음 보는 어른께는 Buongiorno가 더 좋아요."],
+["Ciao","차오","안녕 (친한 사이)","만날 때도 헤어질 때도 써요. 처음 보는 어른께는 Buongiorno(본조르노)가 더 좋아요."],
 ["Buongiorno","본조르노","안녕하세요 (아침 · 낮)","가게에 들어갈 때 먼저 건네 보세요. 오후 늦게까지 써요."],
 ["Buonasera","보나세라","안녕하세요 (저녁)","늦은 오후부터 밤까지의 인사예요."],
 ["Arrivederci","아리베데르치","안녕히 계세요","가게나 식당을 나설 때 써요."],
 ["Grazie","그라치에","고맙습니다",""],
-["Grazie mille","그라치에 밀레","정말 고맙습니다","mille는 숫자 1000. “천 번 고마워요”라는 뜻이에요."],
+["Grazie mille","그라치에 밀레","정말 고맙습니다","mille(밀레)는 숫자 1000이에요. “천 번 고마워요”라는 뜻이에요."],
 ["Prego","프레고","천만에요","“여기 있어요, 들어오세요, 말씀하세요”처럼 권할 때도 자주 들려요."],
 ["Per favore","페르 파보레","부탁해요 / 주세요","주문 끝에 붙이면 공손해져요."],
 ["Scusi","스쿠지","실례합니다 / 죄송해요","길을 묻거나 지나갈 때, 사과할 때 모두 써요."],
 ["Sì","씨","네",""],
 ["No","노","아니요",""],
 ["Piacere","피아체레","만나서 반가워요",""],
-["Sono coreano / coreana","소노 코레아노 / 코레아나","저는 한국인이에요","남자는 coreano, 여자는 coreana예요."]],
+["Sono coreano / coreana","소노 코레아노 / 코레아나","저는 한국인이에요","남자는 coreano(코레아노), 여자는 coreana(코레아나)예요."]],
 sc:[
 {p:1,s:"아침, 호텔 직원이 웃으며 인사합니다.",q:"Buongiorno!",a:"Buongiorno!",w:["Arrivederci!","Prego!","Scusi!"]},
 {p:4,s:"점원이 거스름돈을 건네줬어요. 고맙다고 말해 보세요.",a:"Grazie!",w:["Prego!","Buonasera!","Scusi!"]},
@@ -316,22 +319,22 @@ sc:[
 {p:8,s:"좁은 골목에서 앞사람에게 비켜 달라고 할 때",a:"Scusi!",w:["Grazie!","Piacere!","No!"]},
 {p:11,s:"처음 만난 사람과 악수하며 이름을 주고받았어요.",a:"Piacere!",w:["Prego!","Scusi!","Arrivederci!"]}]},
 
-{id:"u2",name:"호텔",it:"Albergo",sub:"체크인부터 체크아웃까지",c:"#1c7ed6",d:"#1663a8",f:"#fff",
+{id:"u2",name:"호텔",it:"Albergo",ip:"알베르고",sub:"체크인부터 체크아웃까지",c:"#1c7ed6",d:"#1663a8",f:"#fff",
 icon:'<circle cx="15" cy="24" r="8.5" fill="none" stroke="currentColor" stroke-width="5"/><path d="M22.5 21.5H43v5h-4v6.5h-5.2v-6.5h-11.3z"/>',
 lt:["체크인","물어보기","문제가 생겼을 때"],
 les:[[0,1,2,3],[4,5,6,7],[8,9,10,11]],
 ph:[
 ["Ho una prenotazione","오 우나 프레노타치오네","예약이 있어요",""],
-["A nome di Kim","아 노메 디 킴","김(Kim) 이름으로요","Kim 자리에 예약자의 성을 넣으세요."],
-["Una camera per due notti","우나 카메라 페르 두에 노티","2박 묵을 방 하나","camera는 사진기가 아니라 “방”이에요."],
+["A nome di Kim","아 노메 디 킴","김(Kim) 이름으로요","Kim(킴) 자리에 예약자의 성을 넣으세요."],
+["Una camera per due notti","우나 카메라 페르 두에 노티","2박 묵을 방 하나","camera(카메라)는 사진기가 아니라 “방”이에요."],
 ["La chiave, per favore","라 키아베, 페르 파보레","열쇠 주세요",""],
 ["A che ora è la colazione?","아 케 오라 에 라 콜라치오네?","조식은 몇 시예요?",""],
 ["A che ora è il check-out?","아 케 오라 에 일 체크아웃?","체크아웃은 몇 시예요?",""],
 ["Qual è la password del Wi-Fi?","콸 에 라 파스워드 델 와이파이?","와이파이 비밀번호가 뭐예요?",""],
 ["Posso lasciare i bagagli?","포쏘 라샤레 이 바갈리?","짐을 맡겨도 될까요?","체크인 전이나 체크아웃 뒤에 유용해요."],
-["L'aria condizionata non funziona","라리아 콘디치오나타 논 푼치오나","에어컨이 작동하지 않아요","non funziona(작동 안 해요)만 따로 써도 통해요."],
+["L'aria condizionata non funziona","라리아 콘디치오나타 논 푼치오나","에어컨이 작동하지 않아요","non funziona(논 푼치오나, 작동 안 해요)만 따로 써도 통해요."],
 ["Un altro asciugamano, per favore","운 알트로 아슈가마노, 페르 파보레","수건 하나 더 주세요",""],
-["Non c'è acqua calda","논 체 아쿠아 칼다","뜨거운 물이 안 나와요","수도꼭지의 C는 caldo(뜨거운 물), F는 freddo(찬물)예요."],
+["Non c'è acqua calda","논 체 아쿠아 칼다","뜨거운 물이 안 나와요","수도꼭지의 C는 caldo(칼도, 뜨거운 물), F는 freddo(프레도, 찬물)예요."],
 ["La tassa di soggiorno","라 타싸 디 소조르노","도시세 (숙박세)","이탈리아 숙소는 1박당 도시세를 따로 받는 곳이 많아요."]],
 sc:[
 {p:0,s:"프런트 직원이 도와드릴까요 하고 묻습니다. 예약했다고 말해 보세요.",q:"Buonasera! Posso aiutarla?",a:"Ho una prenotazione.",w:["Il conto, per favore.","Lo prendo.","Un cornetto."]},
@@ -339,52 +342,52 @@ sc:[
 {p:7,s:"체크아웃 뒤 기차 시간까지 짐을 맡기고 싶어요.",a:"Posso lasciare i bagagli?",w:["La chiave, per favore.","Non capisco.","Dov'è il bagno?"]},
 {p:8,s:"방에 들어왔는데 너무 더워요. 에어컨이 고장 났어요.",a:"L'aria condizionata non funziona.",w:["Posso lasciare i bagagli?","Una camera per due notti.","Era buonissimo!"]}]},
 
-{id:"u3",name:"카페 · 젤라토",it:"Bar e gelato",sub:"이탈리아식 바와 젤라토 가게",c:"#96592f",d:"#73431f",f:"#fff",
+{id:"u3",name:"카페 · 젤라토",it:"Bar e gelato",ip:"바르 에 젤라토",sub:"이탈리아식 바와 젤라토 가게",c:"#96592f",d:"#73431f",f:"#fff",
 icon:'<path d="M8 17h25v8a10 10 0 0 1-10 10h-5A10 10 0 0 1 8 25z"/><path d="M33 19.5h2.5a5 5 0 0 1 0 10H32" fill="none" stroke="currentColor" stroke-width="3.5"/><rect x="4" y="37.5" width="33" height="4" rx="2"/><path d="M16 5c-2 3 2 5 0 8M24 5c-2 3 2 5 0 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
 lt:["커피 주문","서서 · 포장 · 맛보기","젤라토 고르기"],
 les:[[0,1,2,3],[4,5,10],[6,7,8,9]],
 ph:[
-["Un caffè, per favore","운 카페, 페르 파보레","에스프레소 한 잔 주세요","이탈리아에서 caffè는 에스프레소예요."],
+["Un caffè, per favore","운 카페, 페르 파보레","에스프레소 한 잔 주세요","이탈리아에서 caffè(카페)는 에스프레소예요."],
 ["Un cappuccino","운 카푸치노","카푸치노 한 잔","현지인은 주로 아침에만 마셔요."],
-["Un caffellatte","운 카펠라테","카페라테 한 잔","latte만 말하면 우유 한 잔이 나와요."],
+["Un caffellatte","운 카펠라테","카페라테 한 잔","latte(라테)만 말하면 우유 한 잔이 나와요."],
 ["Un cornetto","운 코르네토","코르네토(크루아상) 하나","이탈리아식 아침은 카푸치노와 코르네토."],
 ["Al banco","알 반코","바에 서서 먹을게요","바에 서서 마시면 테이블보다 저렴해요."],
 ["Da portare via","다 포르타레 비아","포장이요 (테이크아웃)",""],
 ["Cono o coppetta?","코노 오 코페타?","콘이요, 컵이요?","젤라토 가게에서 꼭 듣는 질문이에요."],
-["Una coppetta, per favore","우나 코페타, 페르 파보레","컵으로 주세요","콘은 un cono (운 코노)."],
-["Due gusti","두에 구스티","두 가지 맛","gusto = 맛"],
+["Una coppetta, per favore","우나 코페타, 페르 파보레","컵으로 주세요","콘은 un cono(운 코노)예요."],
+["Due gusti","두에 구스티","두 가지 맛","gusto(구스토) = 맛"],
 ["Pistacchio e limone","피스타키오 에 리모네","피스타치오랑 레몬",""],
 ["Posso assaggiare?","포쏘 아싸자레?","맛봐도 돼요?","작은 스푼으로 맛보게 해 주는 가게가 많아요."]],
 sc:[
 {p:0,s:"바리스타가 주문을 받습니다. 에스프레소를 주문하세요.",q:"Prego?",a:"Un caffè, per favore.",w:["Il conto, per favore.","Due gusti.","Non capisco."]},
-{p:2,s:"라테를 마시고 싶어요. latte만 말하면 우유가 나와요!",a:"Un caffellatte.",w:["Un latte.","Un cornetto.","Un caffè."]},
+{p:2,s:"라테를 마시고 싶어요. latte(라테)만 말하면 우유가 나와요!",a:"Un caffellatte.",w:["Un latte.","Un cornetto.","Un caffè."]},
 {p:5,s:"커피를 들고 나가서 마시고 싶어요.",a:"Da portare via.",w:["Al banco.","Un tavolo per due, per favore.","Piacere."]},
 {p:7,s:"젤라토 가게. 컵에 담아 달라고 하세요.",q:"Cono o coppetta?",a:"Una coppetta, per favore.",w:["Da portare via.","Andata e ritorno.","Il menù, per favore."]}]},
 
-{id:"u4",name:"식당",it:"Ristorante",sub:"자리 잡기부터 계산까지",c:"#d9480f",d:"#a8380b",f:"#fff",
+{id:"u4",name:"식당",it:"Ristorante",ip:"리스토란테",sub:"자리 잡기부터 계산까지",c:"#d9480f",d:"#a8380b",f:"#fff",
 icon:'<path d="M6 11c11-5 25-5 36 0L24 44z"/><path d="M6 11c11-5 25-5 36 0" fill="none" stroke-width="3.5" style="stroke:var(--d)"/><circle cx="18" cy="17.5" r="3.4" style="fill:var(--c)"/><circle cx="29.5" cy="18.5" r="3.2" style="fill:var(--c)"/><circle cx="24" cy="28.5" r="3" style="fill:var(--c)"/>',
 lt:["자리 · 메뉴","주문하기","계산 · 알레르기"],
 les:[[0,1,2,3],[4,5,6,7],[8,9,10,11]],
 ph:[
-["Un tavolo per due, per favore","운 타볼로 페르 두에, 페르 파보레","두 명 자리 부탁해요","due 자리에 인원수를 넣으세요. 숫자는 유닛 7에서 배워요."],
+["Un tavolo per due, per favore","운 타볼로 페르 두에, 페르 파보레","두 명 자리 부탁해요","due(두에) 자리에 인원수를 넣으세요. 숫자는 유닛 7에서 배워요."],
 ["Il menù, per favore","일 메누, 페르 파보레","메뉴판 주세요",""],
 ["Cosa mi consiglia?","코자 미 콘실리아?","뭘 추천하세요?",""],
 ["Vorrei questo","보레이 퀘스토","이걸로 할게요","메뉴를 손가락으로 가리키며 말하면 가장 쉬워요."],
-["Vorrei una pizza margherita","보레이 우나 피짜 마르게리타","마르게리타 피자 주세요","Vorrei(~로 할게요) 뒤에 음식 이름을 넣으면 뭐든 주문할 수 있어요."],
+["Vorrei una pizza margherita","보레이 우나 피짜 마르게리타","마르게리타 피자 주세요","Vorrei(보레이, ~로 할게요) 뒤에 음식 이름을 넣으면 뭐든 주문할 수 있어요."],
 ["Acqua naturale","아쿠아 나투랄레","탄산 없는 생수","식당 물은 보통 돈을 내는 병 생수예요."],
 ["Acqua frizzante","아쿠아 프리찬테","탄산수",""],
-["Un bicchiere di vino rosso","운 비키에레 디 비노 로쏘","레드 와인 한 잔","화이트 와인은 vino bianco (비노 비앙코)."],
+["Un bicchiere di vino rosso","운 비키에레 디 비노 로쏘","레드 와인 한 잔","화이트 와인은 vino bianco(비노 비앙코)예요."],
 ["Il conto, per favore","일 콘토, 페르 파보레","계산서 주세요","손님이 부탁하기 전에는 계산서를 가져다주지 않아요."],
 ["Il coperto","일 코페르토","자릿세 (빵 · 식기 비용)","계산서에 1인당 몇 유로씩 붙는 정상 요금이에요."],
 ["Era buonissimo!","에라 부오니씨모!","정말 맛있었어요!",""],
-["Sono allergico ai frutti di mare","소노 알레르지코 아이 프루티 디 마레","해산물 알레르기가 있어요","여자는 allergica (알레르지카)."]],
+["Sono allergico ai frutti di mare","소노 알레르지코 아이 프루티 디 마레","해산물 알레르기가 있어요","여자는 allergica(알레르지카)예요."]],
 sc:[
 {p:0,s:"식당 입구에서 직원이 몇 명인지 묻습니다. 두 명이에요.",q:"Quanti siete?",a:"Un tavolo per due, per favore.",w:["Una camera per due notti.","Due gusti.","Un biglietto per Firenze."]},
 {p:4,s:"웨이터가 주문을 받습니다. 마르게리타 피자를 시키세요.",q:"Cosa prende?",a:"Vorrei una pizza margherita.",w:["Cosa mi consiglia?","Lo prendo.","Il conto, per favore."]},
 {p:5,s:"물은 탄산 없는 걸로 마시고 싶어요.",q:"Naturale o frizzante?",a:"Acqua naturale.",w:["Acqua frizzante.","Un bicchiere di vino rosso.","Un caffè, per favore."]},
 {p:8,s:"다 먹었어요. 계산하고 싶어요.",a:"Il conto, per favore.",w:["Il menù, per favore.","Il coperto.","Quanto costa?"]}]},
 
-{id:"u5",name:"쇼핑",it:"Fare spese",sub:"구경하고 고르고 계산하기",c:"#f5b70a",d:"#c99300",f:"#3a2900",
+{id:"u5",name:"쇼핑",it:"Fare spese",ip:"파레 스페제",sub:"구경하고 고르고 계산하기",c:"#f5b70a",d:"#c99300",f:"#3a2900",
 icon:'<path d="M9 16h30l-2.2 26H11.2z"/><path d="M17 21v-7a7 7 0 0 1 14 0v7" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/><circle cx="17" cy="22" r="2.4" style="fill:var(--c)"/><circle cx="31" cy="22" r="2.4" style="fill:var(--c)"/>',
 lt:["둘러보기","사고 계산하기","영수증 · 택스리펀"],
 les:[[0,1,2,3],[4,5,6,7],[8,9,10]],
@@ -392,7 +395,7 @@ ph:[
 ["Quanto costa?","콴토 코스타?","얼마예요?",""],
 ["Sto solo guardando","스토 솔로 과르단도","그냥 구경하는 중이에요",""],
 ["Posso provarlo?","포쏘 프로바를로?","입어 봐도 돼요?",""],
-["Avete una taglia più grande?","아베테 우나 탈리아 피우 그란데?","더 큰 사이즈 있어요?","더 작은 건 più piccola (피우 피콜라)."],
+["Avete una taglia più grande?","아베테 우나 탈리아 피우 그란데?","더 큰 사이즈 있어요?","더 작은 건 più piccola(피우 피콜라)예요."],
 ["Lo prendo","로 프렌도","이걸로 살게요",""],
 ["È troppo caro","에 트로포 카로","너무 비싸요",""],
 ["Posso pagare con la carta?","포쏘 파가레 콘 라 카르타?","카드로 계산해도 돼요?",""],
@@ -406,19 +409,19 @@ sc:[
 {p:6,s:"계산대에서 카드 결제가 되는지 물어보세요.",a:"Posso pagare con la carta?",w:["In contanti.","Il tax free, per favore.","Il conto, per favore."]},
 {p:9,s:"큰 금액을 결제했어요. 세금 환급 서류를 요청하세요.",a:"Il tax free, per favore.",w:["Lo scontrino, per favore.","Una busta, per favore.","Il conto, per favore."]}]},
 
-{id:"u6",name:"교통 · 길 찾기",it:"In giro",sub:"역, 기차, 길 묻기",c:"#0a8a7e",d:"#076a61",f:"#fff",
+{id:"u6",name:"교통 · 길 찾기",it:"In giro",ip:"인 지로",sub:"역, 기차, 길 묻기",c:"#0a8a7e",d:"#076a61",f:"#fff",
 icon:'<rect x="11" y="5" width="26" height="31" rx="7"/><rect x="15" y="10" width="18" height="10" rx="2" style="fill:var(--c)"/><circle cx="18" cy="29" r="2.6" style="fill:var(--c)"/><circle cx="30" cy="29" r="2.6" style="fill:var(--c)"/><path d="M16 37l-4 7M32 37l4 7" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/>',
 lt:["어디예요?","방향","기차표 사기","기차 · 택시"],
 les:[[0,1,2],[3,4,5],[6,7,8],[9,10,11]],
 ph:[
-["Dov'è il bagno?","도베 일 바뇨?","화장실 어디예요?","Dov'è ~? 는 “~는 어디예요?”"],
+["Dov'è il bagno?","도베 일 바뇨?","화장실 어디예요?","Dov'è(도베) ~? 는 “~는 어디예요?”라는 뜻이에요."],
 ["Dov'è la stazione?","도베 라 스타치오네?","역이 어디예요?",""],
-["È lontano?","에 론타노?","멀어요?","가까우면 vicino (비치노)라고 대답해요."],
+["È lontano?","에 론타노?","멀어요?","가까우면 vicino(비치노)라고 대답해요."],
 ["A destra","아 데스트라","오른쪽",""],
 ["A sinistra","아 시니스트라","왼쪽",""],
 ["Sempre dritto","셈프레 드리토","쭉 직진",""],
-["Un biglietto per Firenze","운 빌리에토 페르 피렌체","피렌체행 표 한 장","도시 이름만 바꾸세요: Roma 로마, Venezia 베네치아, Milano 밀라노."],
-["Andata e ritorno","안다타 에 리토르노","왕복","편도는 solo andata (솔로 안다타)."],
+["Un biglietto per Firenze","운 빌리에토 페르 피렌체","피렌체행 표 한 장","도시 이름만 바꾸세요: Roma(로마), Venezia(베네치아), Milano(밀라노)."],
+["Andata e ritorno","안다타 에 리토르노","왕복","편도는 solo andata(솔로 안다타)예요."],
 ["Da quale binario parte?","다 콸레 비나리오 파르테?","몇 번 플랫폼에서 출발해요?",""],
 ["Devo convalidare il biglietto?","데보 콘발리다레 일 빌리에토?","표를 개찰해야 하나요?","지역 열차 · 버스의 종이 표는 타기 전에 기계에 찍어야 해요."],
 ["Il treno è in ritardo","일 트레노 에 인 리타르도","기차가 연착됐어요",""],
@@ -430,7 +433,7 @@ sc:[
 {p:7,s:"표를 살 때 왕복으로 달라고 하세요.",a:"Andata e ritorno.",w:["Sempre dritto.","In contanti.","A sinistra."]},
 {p:11,s:"호텔 프런트에 공항 가는 택시를 불러 달라고 하세요.",a:"Mi può chiamare un taxi?",w:["Un biglietto per Firenze.","Posso lasciare i bagagli?","Dov'è la stazione?"]}]},
 
-{id:"u7",name:"숫자",it:"Numeri",sub:"가격, 인원, 플랫폼 번호",c:"#9c36b5",d:"#7a2a8e",f:"#fff",
+{id:"u7",name:"숫자",it:"Numeri",ip:"누메리",sub:"가격, 인원, 플랫폼 번호",c:"#9c36b5",d:"#7a2a8e",f:"#fff",
 icon:'<rect x="3" y="9" width="42" height="30" rx="7"/><text x="24" y="31" text-anchor="middle" font-size="18" font-weight="900" font-family="Nunito,sans-serif" style="fill:var(--c)">123</text>',
 lt:["1부터 5까지","6부터 10까지","큰 숫자 · 가격"],
 les:[[0,1,2,3,4],[5,6,7,8,9],[10,11,12,13]],
@@ -438,14 +441,14 @@ ph:[
 ["uno","우노","1 (하나)",""],["due","두에","2 (둘)",""],["tre","트레","3 (셋)",""],["quattro","콰트로","4 (넷)",""],["cinque","친퀘","5 (다섯)",""],
 ["sei","세이","6 (여섯)",""],["sette","세테","7 (일곱)",""],["otto","오토","8 (여덟)",""],["nove","노베","9 (아홉)",""],["dieci","디에치","10 (열)",""],
 ["venti","벤티","20 (스물)",""],["cinquanta","친콴타","50 (쉰)",""],["cento","첸토","100 (백)",""],
-["Sono dieci euro","소노 디에치 에우로","10유로입니다","euro는 “에우로”라고 읽어요."]],
+["Sono dieci euro","소노 디에치 에우로","10유로입니다","euro(에우로)는 “유로”가 아니라 “에우로”라고 읽어요."]],
 sc:[
 {p:1,s:"식당에서 인원수를 말해요. “두 명”의 숫자는?",a:"due",w:["dieci","sei","uno"]},
 {p:2,s:"역 안내 방송이 나옵니다. 몇 번 플랫폼일까요?",q:"Il treno per Roma parte dal binario tre.",a:"3번 플랫폼",w:["2번 플랫폼","6번 플랫폼","10번 플랫폼"],ko:1,n:"tre(트레) = 3"},
 {p:6,s:"택시 기사가 요금을 말합니다. 얼마일까요?",q:"Sette euro.",a:"7유로",w:["6유로","17유로","70유로"],ko:1,n:"sette(세테) = 7"},
 {p:13,s:"계산대 점원이 가격을 말합니다. 얼마일까요?",q:"Sono dieci euro.",a:"10유로",w:["2유로","100유로","20유로"],ko:1,n:"dieci(디에치) = 10"}]},
 
-{id:"u8",name:"긴급 · 소통",it:"Aiuto",sub:"말이 안 통하거나 급할 때",c:"#e03131",d:"#b02424",f:"#fff",
+{id:"u8",name:"긴급 · 소통",it:"Aiuto",ip:"아이우토",sub:"말이 안 통하거나 급할 때",c:"#e03131",d:"#b02424",f:"#fff",
 icon:'<circle cx="24" cy="24" r="19"/><path d="M20 12h8v8h8v8h-8v8h-8v-8h-8v-8h8z" style="fill:var(--c)"/>',
 lt:["말이 안 통할 때","도움 요청","경찰 · 병원 · 약국"],
 les:[[0,1,2,3],[4,5,6],[7,8,9]],
@@ -484,6 +487,9 @@ const fold=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').re
 const P=(u,i)=>({it:u.ph[i][0],pr:u.ph[i][1],ko:u.ph[i][2],nt:u.ph[i][3]||'',u,i});
 const ALL=U.flatMap(u=>u.ph.map((_,i)=>P(u,i)));
 const findP=t=>ALL.find(p=>fold(p.it)===fold(t))||null;
+/* Italian lines in quizzes that are not phrases of their own */
+const XP=new Map([["Buonasera! Posso aiutarla?","보나세라! 포쏘 아이우타를라?"],["Posso aiutarla?","포쏘 아이우타를라?"],["A che nome?","아 케 노메?"],["Quanti siete?","콴티 시에테?"],["Cosa prende?","코자 프렌데?"],["Naturale o frizzante?","나투랄레 오 프리찬테?"],["Sempre dritto, poi a destra.","셈프레 드리토, 포이 아 데스트라."],["Il treno per Roma parte dal binario tre.","일 트레노 페르 로마 파르테 달 비나리오 트레."],["Sette euro.","세테 에우로."],["Un latte.","운 라테"],["Un caffè.","운 카페"]].map(([a,b])=>[fold(a),b]));
+const prOf=t=>{const p=findP(t);return p?p.pr:(XP.get(fold(t))||'')};
 const tok=s=>s.replace(/[!?.,]/g,'').split(/\s+/).filter(Boolean);
 const canBuild=p=>{const n=tok(p.it).length;return n>=2&&n<=7&&!p.it.includes('/')};
 const GOAL=30,KEY='ciao-italiano-v1';
@@ -519,7 +525,7 @@ function renderPath(){
   let nextK=null;
   $('#path').innerHTML=U.map((u,ui)=>{
     const ns=nodesOf(u),dn=ns.filter(n=>S.done[n.k]).length,dir=ui%2?-1:1;
-    return `<section class="unit" style="--c:${u.c};--d:${u.d};--f:${u.f}"><div class="ub"><div class="t"><p class="k">유닛 ${ui+1} · <span lang="it">${esc(u.it)}</span></p><h2>${esc(u.name)}</h2><p class="s">${esc(u.sub)}</p><div class="row"><span class="meter"><i style="width:${dn/ns.length*100}%"></i></span><span class="cnt">${dn}/${ns.length}</span><button class="ph" data-book="${u.id}">표현 ${u.ph.length}개 보기</button></div></div><svg class="ico" viewBox="0 0 48 48" aria-hidden="true">${u.icon}</svg></div><div class="nodes">${ns.map((n,j)=>{
+    return `<section class="unit" style="--c:${u.c};--d:${u.d};--f:${u.f}"><div class="ub"><div class="t"><p class="k">유닛 ${ui+1} · <span lang="it">${esc(u.it)}</span>(${esc(u.ip)})</p><h2>${esc(u.name)}</h2><p class="s">${esc(u.sub)}</p><div class="row"><span class="meter"><i style="width:${dn/ns.length*100}%"></i></span><span class="cnt">${dn}/${ns.length}</span><button class="ph" data-book="${u.id}">표현 ${u.ph.length}개 보기</button></div></div><svg class="ico" viewBox="0 0 48 48" aria-hidden="true">${u.icon}</svg></div><div class="nodes">${ns.map((n,j)=>{
       const done=!!S.done[n.k],nx=!done&&!nextK;if(nx)nextK=n.k;
       const ic=n.l==='r'?I.trophy:done?I.check:I.star;
       return `<div class="nr" style="transform:translateX(${Math.round(Math.sin(j*.95)*62*dir)}px)">${nx?'<span class="go">시작!</span>':''}<button class="node${done?' done':''}${nx?' next':''}${n.l==='r'?' rv':''}" data-u="${ui}" data-l="${n.l}" aria-label="${esc(u.name+' '+n.lab+(done?' 완료, 다시 하기':' 시작'))}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg></button><span class="nl">${esc(n.lab)}</span></div>`}).join('')}</div></section>`}).join('');
@@ -534,7 +540,7 @@ function renderBook(){
     if(BK.f!=='all'&&BK.f!=='star'&&BK.f!==u.id)return;
     const rows=u.ph.map((_,i)=>P(u,i)).filter(p=>(BK.f!=='star'||S.stars.includes(u.id+':'+p.i))&&(!q||fold(p.it+' '+p.pr+' '+p.ko+' '+p.nt).includes(q)));
     if(!rows.length)return;
-    html+=`<div class="grp" style="--c:${u.c}"><h2><i></i>${esc(u.name)}<span lang="it">${esc(u.it)}</span></h2>${rows.map(p=>{const k=u.id+':'+p.i,on=S.stars.includes(k);
+    html+=`<div class="grp" style="--c:${u.c}"><h2><i></i>${esc(u.name)}<span><span lang="it">${esc(u.it)}</span>(${esc(u.ip)})</span></h2>${rows.map(p=>{const k=u.id+':'+p.i,on=S.stars.includes(k);
       return `<div class="row">${tts.ok?`<button class="play" data-say="${esc(p.it)}" aria-label="${esc(p.it)} 듣기"><svg viewBox="0 0 24 24">${I.spk}</svg></button>`:'<span></span>'}<div class="rt"><b lang="it">${esc(p.it)}</b><span class="pr">${esc(p.pr)}</span><span class="ko">${esc(p.ko)}</span>${p.nt?`<small>${esc(p.nt)}</small>`:''}</div><button class="star${on?' on':''}" data-star="${k}" aria-pressed="${on}" aria-label="저장"><svg viewBox="0 0 24 24">${I.star}</svg></button></div>`}).join('')}</div>`;
   });
   $('#list').innerHTML=html||`<p class="empty">${BK.f==='star'&&!q?'아직 저장한 표현이 없어요. 별 버튼을 눌러 여행 중 꺼내 볼 표현을 모아 두세요.':'찾는 표현이 없어요. 다른 낱말로 검색해 보세요.'}</p>`;
@@ -579,17 +585,17 @@ const redo=s=>s.t==='build'?{...s,re:true,tiles:shuf(s.tiles)}:{...s,re:true,opt
 let L=null;
 const btn=$('#lbtn');
 const spk=(t,slow,cls)=>tts.ok?`<button class="sb${slow?' slow':''}${cls?' '+cls:''}" data-say="${esc(t)}" aria-label="${slow?'천천히 듣기':'듣기'}"><svg viewBox="0 0 24 24" aria-hidden="true">${I.spk}</svg>${slow?'천천히':''}</button>`:'';
-const opts=(s,it)=>`<div class="opts">${s.opts.map((o,i)=>`<button class="opt" data-v="${esc(o)}"><kbd>${i+1}</kbd><span${it?' class="it" lang="it"':''}>${esc(o)}</span></button>`).join('')}</div>`;
+const opts=(s,it,pr)=>`<div class="opts">${s.opts.map((o,i)=>`<button class="opt" data-v="${esc(o)}"><kbd>${i+1}</kbd><span>${it?`<span class="it" lang="it">${esc(o)}</span>${pr&&prOf(o)?`<small class="opr">${esc(prOf(o))}</small>`:''}`:esc(o)}</span></button>`).join('')}</div>`;
 function view(s){
   const p=s.p;
   if(s.t==='intro')return `<p class="lk">새 표현</p><div class="intro"><div class="says">${spk(p.it)}${spk(p.it,1)}</div><div class="big it" lang="it">${esc(p.it)}</div><div class="pr">${esc(p.pr)}</div><p class="mean">${esc(p.ko)}</p>${p.nt?`<p class="nt">${esc(p.nt)}</p>`:''}</div>`;
-  if(s.t==='mc')return `<p class="lk">뜻 고르기</p><h2 class="lq">이 표현은 무슨 뜻일까요?</h2><div class="qphr">${spk(p.it)}<span class="it" lang="it">${esc(p.it)}</span></div>${opts(s,0)}`;
-  if(s.t==='rev')return `<p class="lk">말하기 연습</p><h2 class="lq">이탈리아어로 뭐라고 할까요?</h2><p class="qko">${esc(p.ko)}</p>${opts(s,1)}`;
+  if(s.t==='mc')return `<p class="lk">뜻 고르기</p><h2 class="lq">이 표현은 무슨 뜻일까요?</h2><div class="qphr">${spk(p.it)}<span><span class="it" lang="it">${esc(p.it)}</span><small class="opr">${esc(p.pr)}</small></span></div>${opts(s,0)}`;
+  if(s.t==='rev')return `<p class="lk">말하기 연습</p><h2 class="lq">이탈리아어로 뭐라고 할까요?</h2><p class="qko">${esc(p.ko)}</p>${opts(s,1,1)}`;
   if(s.t==='listen')return `<p class="lk">듣기</p><h2 class="lq">들리는 표현을 고르세요</h2><div class="lsn">${spk(p.it,0,'huge')}${spk(p.it,1)}</div>${opts(s,1)}`;
   if(s.t==='build')return `<p class="lk">문장 만들기</p><h2 class="lq">이탈리아어로 만들어 보세요</h2><p class="qko">${esc(p.ko)}</p><div id="bld"></div>`;
-  if(s.t==='match')return `<p class="lk">짝 맞추기</p><h2 class="lq">같은 뜻끼리 짝을 맞춰 보세요</h2><div class="mg"><div class="mcol">${shuf(s.ps).map(q=>`<button class="mt it" lang="it" data-s="a" data-k="${q.i}">${esc(q.it)}</button>`).join('')}</div><div class="mcol">${shuf(s.ps).map(q=>`<button class="mt" data-s="b" data-k="${q.i}">${esc(q.ko)}</button>`).join('')}</div></div>`;
+  if(s.t==='match')return `<p class="lk">짝 맞추기</p><h2 class="lq">같은 뜻끼리 짝을 맞춰 보세요</h2><div class="mg"><div class="mcol">${shuf(s.ps).map(q=>`<button class="mt" data-s="a" data-k="${q.i}" data-t="${esc(q.it)}"><span class="it" lang="it">${esc(q.it)}</span><small class="opr">${esc(q.pr)}</small></button>`).join('')}</div><div class="mcol">${shuf(s.ps).map(q=>`<button class="mt" data-s="b" data-k="${q.i}">${esc(q.ko)}</button>`).join('')}</div></div>`;
   const c=s.s;
-  return `<p class="lk">실전 상황</p><p class="sit">${esc(c.s)}</p>${c.q?`<div class="scn">${AVA}<div class="bub">${spk(c.q)}<span class="it" lang="it">${esc(c.q)}</span></div></div>`:''}<h2 class="lq">${c.ko?'무슨 뜻일까요?':'뭐라고 말할까요?'}</h2>${opts(s,!c.ko)}`;
+  return `<p class="lk">실전 상황</p><p class="sit">${esc(c.s)}</p>${c.q?`<div class="scn">${AVA}<div class="bub">${spk(c.q)}<span><span class="it" lang="it">${esc(c.q)}</span>${prOf(c.q)?`<small class="opr">${esc(prOf(c.q))}</small>`:''}</span></div></div>`:''}<h2 class="lq">${c.ko?'무슨 뜻일까요?':'뭐라고 말할까요?'}</h2>${opts(s,!c.ko,1)}`;
 }
 function drawBuild(s){
   $('#bld').innerHTML=`<div class="ansl" aria-label="내 답">${L.built.map(i=>`<button class="tile" data-b="${i}" lang="it">${esc(s.tiles[i])}</button>`).join('')}</div><div class="bank">${s.tiles.map((w,i)=>{const u=L.built.includes(i);return `<button class="tile${u?' used':''}" data-i="${i}" lang="it"${u?' disabled aria-hidden="true"':''}>${esc(w)}</button>`}).join('')}</div>`;
@@ -612,7 +618,7 @@ function start(ui,li){
   const ls=$('#ls');ls.style.cssText=`--c:${u.c};--d:${u.d};--f:${u.f}`;ls.hidden=false;
   document.body.classList.add('inl');$('#combo').textContent='';show();
 }
-const PRAISE=['훌륭해요!','정확해요!','완벽해요!','좋아요!','Bravo!','Perfetto!'];
+const PRAISE=['훌륭해요!','정확해요!','완벽해요!','좋아요!','Bravo(브라보)!','Perfetto(페르페토)!'];
 function feedback(ok,s){
   L.done=true;chime(ok?'ok':'bad');
   if(ok){L.right++;L.combo++}else{L.wrong++;L.combo=0;if(!s.re)L.steps.push(redo(s))}
@@ -647,7 +653,7 @@ function askQuit(){if(!L)return;if(L.fin){closeL();return}$('#dlg').hidden=false
 function matchTap(t,s){
   if(t.disabled||L.done)return;
   const a=L.ma;
-  if(t.dataset.s==='a')say(t.textContent);
+  if(t.dataset.s==='a')say(t.dataset.t);
   if(!a||a===t||a.dataset.s===t.dataset.s){if(a)a.classList.remove('on');if(a!==t){t.classList.add('on');L.ma=t}else L.ma=null;return}
   L.ma=null;a.classList.remove('on');
   if(a.dataset.k===t.dataset.k){[a,t].forEach(x=>{x.classList.add('hit');x.disabled=true});chime('tick');if(!--L.left)feedback(true,s)}
