@@ -55,6 +55,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
 .hello h1{margin:0 0 6px;font:34px/1.1 var(--hd);letter-spacing:-.02em;text-wrap:balance}
 .hello p{margin:0;color:var(--mute)}
 .hello .tn{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--soft);font-size:15px}
+.vbar{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-top:14px}
+.vbar label{font:800 14px var(--tx);color:var(--mute)}
+.vbar select{flex:1 1 150px;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:16px var(--tx)}
+.vtest{min-height:44px;padding:8px 16px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:800 15px var(--tx);box-shadow:0 3px 0 color-mix(in srgb,var(--blue) 70%,#000)}
+.vhelp{margin-top:10px;font-size:15px}
+.vhelp summary{cursor:pointer;min-height:36px;padding-top:6px;font-weight:700;color:var(--blue)}
+.vh{margin-top:8px;padding:10px 14px;border-radius:12px;background:var(--soft)}
+.vh p{margin:4px 0 0;color:var(--mute)}
 .unit{max-width:600px;margin:0 auto 36px}
 .ub{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:18px;background:var(--c);color:var(--f);box-shadow:0 5px 0 var(--d)}
 .ub .t{flex:1}
@@ -230,6 +238,13 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-o
       <h1>1월 이탈리아 여행, 인사부터 시작해요</h1>
       <p>레슨마다 새 표현 3~5개. 소리 내어 따라 하고, 여행 중엔 표현집에서 바로 찾아보세요.</p>
       <p class="tn" id="tn" hidden></p>
+      <div class="vbar" id="vbar" hidden><label for="vsel">목소리</label><select id="vsel"></select><button class="vtest" id="vtest">들어 보기</button></div>
+      <details class="vhelp" id="vhelp">
+        <summary>더 현지인 같은 목소리로 바꾸는 법</summary>
+        <div class="vh" data-os="ios"><b>아이폰 · 아이패드</b><p>설정 → 손쉬운 사용 → 읽기 및 말하기 → 음성 → 이탈리아어에서 마음에 드는 목소리를 고르고, ‘고품질’이나 ‘향상된 음질’ 버전이 있으면 내려받으세요. 앱을 완전히 껐다 켜면 위 목록에 나타나요.</p></div>
+        <div class="vh" data-os="android"><b>안드로이드</b><p>설정에서 ‘텍스트 음성 변환’을 검색 → 기본 엔진을 ‘Google 음성 서비스’로 고르고 → 엔진 설정 → 음성 데이터 설치 → 이탈리아어를 내려받으세요. 그다음 Chrome을 다시 여세요.</p></div>
+        <div class="vh" data-os="pc"><b>컴퓨터</b><p>Microsoft Edge로 열면 ‘Isabella · Elsa · Diego Online (Natural)’처럼 사람 목소리에 가까운 이탈리아어 목소리를 쓸 수 있어요. Chrome에서는 ‘Google italiano’가 가장 자연스러워요.</p></div>
+      </details>
     </div>
     <div id="path"></div>
   </section>
@@ -500,11 +515,16 @@ const tl=w=>{const r=WD.get(w.toLowerCase());return `<span lang="it">${esc(w)}</
 const GOAL=30,KEY='ciao-italiano-v1';
 
 /* voice */
-const tts={ok:'speechSynthesis' in window,v:null,loaded:false};
-function voices(){try{const vs=speechSynthesis.getVoices();tts.loaded=vs.length>0;const it=vs.filter(v=>/^it([-_]|$)/i.test(v.lang));tts.v=it.find(v=>/google|alice|federica|elsa|luca/i.test(v.name))||it[0]||null}catch(e){}note()}
-function say(t,slow){if(!tts.ok||!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/\//g,','));u.lang='it-IT';if(tts.v)u.voice=tts.v;u.rate=slow?.55:.9;speechSynthesis.speak(u)}catch(e){}}
+const tts={ok:'speechSynthesis' in window,v:null,loaded:false,list:[]};
+const SAMPLE='Buongiorno! Un caffè, per favore.';
+/* rank Italian voices: neural / premium voices sound closest to a native speaker */
+const vScore=v=>{const n=v.name||'';let s=0;if(/natural|neural/i.test(n))s+=60;if(/premium|고품질/i.test(n))s+=55;if(/enhanced|향상/i.test(n))s+=45;if(/google/i.test(n))s+=35;if(/network/i.test(n))s+=25;if(/online/i.test(n))s+=10;if(/^it[-_]it/i.test(v.lang))s+=5;if(v.localService===false)s+=3;return s};
+const vName=v=>(v.name||'').replace(/^Microsoft\s+/i,'').replace(/\s*[-–]\s*Ital.*$/i,'').replace(/\s*Online\s*\(Natural\)/i,' (자연스러운 목소리)').trim()||v.lang;
+function voices(){try{const vs=speechSynthesis.getVoices();tts.loaded=vs.length>0;tts.list=vs.filter(v=>/^it([-_]|$)/i.test(v.lang)).sort((x,y)=>vScore(y)-vScore(x));const want=S&&S.voice;tts.v=tts.list.find(v=>v.voiceURI===want)||tts.list[0]||null}catch(e){}note();vbar()}
+function say(t,slow){if(!tts.ok||!t)return;try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/\//g,','));u.lang=tts.v?tts.v.lang:'it-IT';if(tts.v)u.voice=tts.v;u.rate=slow?.7:1;speechSynthesis.speak(u)}catch(e){}}
 const hasVoice=()=>tts.ok&&!!tts.v;
-function note(){const n=$('#tn');if(!tts.ok){n.textContent='이 브라우저는 음성 재생을 지원하지 않아요. 한글 발음 표기를 보고 따라 읽어 보세요.';n.hidden=false}else if(tts.loaded&&!tts.v){n.textContent='이 기기에는 이탈리아어 음성이 없어 발음이 어색하게 들릴 수 있어요. 한글 발음 표기를 함께 보세요.';n.hidden=false}else n.hidden=true}
+function vbar(){const b=$('#vbar'),sel=$('#vsel');if(!tts.list.length){b.hidden=true;return}b.hidden=false;sel.innerHTML=tts.list.map((v,i)=>`<option value="${esc(v.voiceURI)}"${v===tts.v?' selected':''}>${esc(vName(v))}${i===0&&tts.list.length>1?' · 추천':''}</option>`).join('')}
+function note(){const n=$('#tn'),h=$('#vhelp');if(!tts.ok){n.textContent='이 브라우저는 음성 재생을 지원하지 않아요. 한글 발음 표기를 보고 따라 읽어 보세요.';n.hidden=false;h.hidden=true}else if(tts.loaded&&!tts.v){n.textContent='이 기기에는 이탈리아어 목소리가 없어서 다른 언어 목소리로 읽혀요. 아래 방법으로 이탈리아어 목소리를 받으면 현지 발음으로 들려요.';n.hidden=false;h.hidden=false;h.open=true}else{n.hidden=true;h.hidden=false}}
 let AC=null;
 function chime(k){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime,seq={ok:[[784,0],[1047,.09]],bad:[[247,0],[196,.13]],tick:[[880,0]],fin:[[523,0],[659,.1],[784,.2],[1047,.32]]}[k]||[];seq.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain(),t=t0+d;o.type=k==='bad'?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(k==='tick'?.08:.16,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+.28);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.3)})}catch(e){}}
 
@@ -513,7 +533,7 @@ const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Strin
 const today=()=>ds(new Date());
 const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return ds(d)};
 let S=null;
-const norm=s=>Object.assign({done:{},xp:0,dayXp:0,day:'',streak:0,last:'',stars:[]},s&&typeof s==='object'?s:{});
+const norm=s=>Object.assign({done:{},xp:0,dayXp:0,day:'',streak:0,last:'',stars:[],voice:''},s&&typeof s==='object'?s:{});
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const nodesOf=u=>[...u.les.map((_,i)=>({l:i,k:u.id+'l'+i,lab:u.lt[i]})),{l:'r',k:u.id+'r',lab:'유닛 복습'}];
@@ -689,6 +709,9 @@ document.addEventListener('click',e=>{
   if(t.classList.contains('node')){const l=t.dataset.l;start(+t.dataset.u,l==='r'?'r':+l)}
 });
 $('#q').addEventListener('input',e=>{BK.q=e.target.value;renderBook()});
+$('#vsel').addEventListener('change',e=>{tts.v=tts.list.find(v=>v.voiceURI===e.target.value)||tts.v;S.voice=tts.v?tts.v.voiceURI:'';save();say(SAMPLE)});
+$('#vtest').addEventListener('click',()=>say(SAMPLE));
+{const ua=navigator.userAgent,os=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(ua)?'android':'pc',me=document.querySelector('.vh[data-os="'+os+'"]');if(me)me.parentNode.insertBefore(me,me.parentNode.querySelector('.vh'))}
 document.addEventListener('keydown',e=>{
   if(!L)return;
   if(!$('#dlg').hidden){if(e.key==='Escape')$('#dlg').hidden=true;return}
@@ -698,7 +721,7 @@ document.addEventListener('keydown',e=>{
 });
 
 if(tts.ok){voices();try{speechSynthesis.addEventListener('voiceschanged',voices)}catch(e){speechSynthesis.onvoiceschanged=voices}}else note();
-const boot=d=>{S=norm(d&&d.done?d:load());window.claude?.hot?.snapshot?.(()=>S);renderPath();renderBook();stats()};
+const boot=d=>{S=norm(d&&d.done?d:load());window.claude?.hot?.snapshot?.(()=>S);if(tts.ok)voices();renderPath();renderBook();stats()};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }
