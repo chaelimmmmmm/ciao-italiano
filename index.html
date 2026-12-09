@@ -523,7 +523,7 @@ const SAMPLE='Buongiorno! Un caffè, per favore.';
 const vScore=v=>{const n=v.name||'';let s=0;if(/natural|neural/i.test(n))s+=60;if(/premium|고품질/i.test(n))s+=55;if(/enhanced|향상/i.test(n))s+=45;if(/google/i.test(n))s+=35;if(/network/i.test(n))s+=25;if(/online/i.test(n))s+=10;if(/^it[-_]it/i.test(v.lang))s+=5;if(v.localService===false)s+=3;return s};
 const vName=v=>(v.name||'').replace(/^Microsoft\s+/i,'').replace(/\s*[-–]\s*Ital.*$/i,'').replace(/\s*Online\s*\(Natural\)/i,' (자연스러운 목소리)').trim()||v.lang;
 function voices(){try{const vs=speechSynthesis.getVoices();tts.loaded=vs.length>0;tts.list=vs.filter(v=>/^it([-_]|$)/i.test(v.lang)).sort((x,y)=>vScore(y)-vScore(x));const want=S&&S.voice;tts.v=tts.list.find(v=>v.voiceURI===want)||tts.list[0]||null}catch(e){}note();vbar()}
-function say(t,slow){if(!tts.ok||!t)return;try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/\//g,','));u.lang=tts.v?tts.v.lang:'it-IT';if(tts.v)u.voice=tts.v;u.rate=slow?.7:1;speechSynthesis.speak(u)}catch(e){}}
+function say(t,m){if(!tts.ok||!t)return;try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();const x=String(t).replace(/\//g,',');(m===2?[1,.7]:[m?.7:1]).forEach(r=>{const u=new SpeechSynthesisUtterance(x);u.lang=tts.v?tts.v.lang:'it-IT';if(tts.v)u.voice=tts.v;u.rate=r;speechSynthesis.speak(u)})}catch(e){}}
 const hasVoice=()=>tts.ok&&!!tts.v;
 function vbar(){const b=$('#vbar'),sel=$('#vsel');if(!tts.list.length){b.hidden=true;return}b.hidden=false;sel.innerHTML=tts.list.map((v,i)=>`<option value="${esc(v.voiceURI)}"${v===tts.v?' selected':''}>${esc(vName(v))}${i===0&&tts.list.length>1?' · 추천':''}</option>`).join('')}
 function note(){const n=$('#tn'),h=$('#vhelp');if(!tts.ok){n.textContent='이 브라우저는 음성 재생을 지원하지 않아요. 한글 발음 표기를 보고 따라 읽어 보세요.';n.hidden=false;h.hidden=true}else if(tts.loaded&&!tts.v){n.textContent='이 기기에는 이탈리아어 목소리가 없어서 다른 언어 목소리로 읽혀요. 아래 방법으로 이탈리아어 목소리를 받으면 현지 발음으로 들려요.';n.hidden=false;h.hidden=false;h.open=true}else{n.hidden=true;h.hidden=false}}
@@ -568,7 +568,7 @@ function renderBook(){
     const rows=u.ph.map((_,i)=>P(u,i)).filter(p=>(BK.f!=='star'||S.stars.includes(u.id+':'+p.i))&&(!q||fold(p.it+' '+p.pr+' '+p.ko+' '+p.nt).includes(q)));
     if(!rows.length)return;
     html+=`<div class="grp" style="--c:${u.c}"><h2><i></i>${esc(u.name)}<span><span lang="it">${esc(u.it)}</span>(${esc(u.ip)})</span></h2>${rows.map(p=>{const k=u.id+':'+p.i,on=S.stars.includes(k);
-      return `<div class="row">${tts.ok?`<button class="play" data-say="${esc(p.it)}" aria-label="${esc(p.it)} 듣기"><svg viewBox="0 0 24 24">${I.spk}</svg></button>`:'<span></span>'}<div class="rt"><b lang="it">${esc(p.it)}</b><span class="pr">${esc(p.pr)}</span><span class="ko">${esc(p.ko)}</span>${p.nt?`<small>${esc(p.nt)}</small>`:''}</div><button class="star${on?' on':''}" data-star="${k}" aria-pressed="${on}" aria-label="저장"><svg viewBox="0 0 24 24">${I.star}</svg></button></div>`}).join('')}</div>`;
+      return `<div class="row">${tts.ok?`<button class="play" data-say="${esc(p.it)}" aria-label="${esc(p.it)} 보통 속도와 천천히 이어 듣기"><svg viewBox="0 0 24 24">${I.spk}</svg></button>`:'<span></span>'}<div class="rt"><b lang="it">${esc(p.it)}</b><span class="pr">${esc(p.pr)}</span><span class="ko">${esc(p.ko)}</span>${p.nt?`<small>${esc(p.nt)}</small>`:''}</div><button class="star${on?' on':''}" data-star="${k}" aria-pressed="${on}" aria-label="저장"><svg viewBox="0 0 24 24">${I.star}</svg></button></div>`}).join('')}</div>`;
   });
   $('#list').innerHTML=html||`<p class="empty">${BK.f==='star'&&!q?'아직 저장한 표현이 없어요. 별 버튼을 눌러 여행 중 꺼내 볼 표현을 모아 두세요.':'찾는 표현이 없어요. 다른 낱말로 검색해 보세요.'}</p>`;
 }
@@ -611,7 +611,7 @@ const redo=s=>s.t==='build'?{...s,re:true,tiles:shuf(s.tiles)}:{...s,re:true,opt
 /* lesson screen */
 let L=null;
 const btn=$('#lbtn');
-const spk=(t,slow,cls)=>tts.ok?`<button class="sb${slow?' slow':''}${cls?' '+cls:''}" data-say="${esc(t)}" aria-label="${slow?'천천히 듣기':'듣기'}"><svg viewBox="0 0 24 24" aria-hidden="true">${I.spk}</svg>${slow?'천천히':''}</button>`:'';
+const spk=(t,slow,cls)=>tts.ok?`<button class="sb${slow?' slow':''}${cls?' '+cls:''}" data-say="${esc(t)}" aria-label="${slow?'천천히 듣기':'보통 속도와 천천히 이어 듣기'}"><svg viewBox="0 0 24 24" aria-hidden="true">${I.spk}</svg>${slow?'천천히':''}</button>`:'';
 const opts=(s,it,pr)=>`<div class="opts">${s.opts.map((o,i)=>`<button class="opt" data-v="${esc(o)}"><kbd>${i+1}</kbd><span>${it?`<span class="it" lang="it">${esc(o)}</span>${pr&&prOf(o)?`<small class="opr">${esc(prOf(o))}</small>`:''}`:esc(o)}</span></button>`).join('')}</div>`;
 function view(s){
   const p=s.p;
@@ -636,8 +636,8 @@ function show(){
   setFoot('');$('#lin').innerHTML=view(s);$('#lb').scrollTop=0;
   btn.textContent=s.t==='intro'?'계속':'확인';btn.disabled=s.t!=='intro';
   if(s.t==='build')drawBuild(s);
-  if(s.t==='intro'||s.t==='listen'||s.t==='mc')say(s.p.it);
-  else if(s.t==='sc'&&s.s.q)say(s.s.q);
+  if(s.t==='intro'||s.t==='listen'||s.t==='mc')say(s.p.it,2);
+  else if(s.t==='sc'&&s.s.q)say(s.s.q,2);
 }
 function start(ui,li){
   const u=U[ui];
@@ -703,7 +703,7 @@ $('#lb').addEventListener('click',e=>{
 });
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
-  if(t.dataset.say!==undefined){say(t.dataset.say,t.classList.contains('slow'));return}
+  if(t.dataset.say!==undefined){say(t.dataset.say,t.classList.contains('slow')?1:2);return}
   if(t.dataset.tab){tab(t.dataset.tab);return}
   if(t.dataset.book){BK.f=t.dataset.book;BK.q='';$('#q').value='';renderBook();tab('book');return}
   if(t.dataset.f){BK.f=t.dataset.f;renderBook();return}
